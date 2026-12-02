@@ -1,0 +1,3 @@
+# Fotos das peças ficam no GitHub (raw.githubusercontent.com) e a app
+# vai buscá-las lá. Não precisam de ir para a Vercel em cada publicação.
+pecas/
