@@ -59,6 +59,10 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   const req = event.request;
+
+  // Analytics do Vercel e pedidos não-GET — deixar passar sem cache
+  if (req.method !== 'GET' || req.url.includes('/_vercel/')) return;
+
   const isHTML = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
   const isApiCall = req.url.includes('script.google.com') || req.url.includes('script.googleusercontent.com');
 
